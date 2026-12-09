@@ -23,7 +23,12 @@ namespace PrepForge
             using (var scope = app.Services.CreateScope())
             {
                     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-                    db.Database.Migrate();
+                //Console.WriteLine("DB FILE: " + Path.GetFullPath(db.Database.GetDbConnection().DataSource));
+                //Console.WriteLine("KNOWN: " + string.Join(", ", db.Database.GetPendingMigrations()));
+                //Console.WriteLine("PENDING: " + string.Join(", ", db.Database.GetPendingMigrations()));
+                db.Database.Migrate();
+                //Console.WriteLine("MIGRATE DONT");
+
             }
 
 
