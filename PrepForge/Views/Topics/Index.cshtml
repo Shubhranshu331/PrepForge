@@ -1,0 +1,35 @@
+﻿@model List<TopicListViewModel>
+@{
+    ViewData["Title"] = "Topics";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Topics</h2>
+    <a asp-action="Create" class="btn btn-primary">+ New topic</a>
+</div>
+
+<div class="card pf-card">
+    <table class="table table-hover align-middle mb-0">
+        <thead>
+            <tr><th>Name</th><th>Description</th><th class="text-center">Questions</th></tr><th></th>
+        </thead>
+        <tbody>
+            @foreach (var t in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@t.Name</td>
+                    <td class="text-muted">@t.Description</td>
+                    <td class="text-center"><span class="badge text-bg-secondary">@t.QuestionCount</span></td>
+                    <td class="text-end">
+                        <a asp-action="Edit" asp-route-id ="@t.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <form asp-action="Delete" asp-route-id="@t.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this topic and its questions?">
+                            <button class="btn btn-sm btn-outline-danger">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

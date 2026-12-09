@@ -1,0 +1,51 @@
+:root {
+    --pf-primary: #4f46e5;
+    --pf-radius: 14px;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+.pf-navbar {
+    background: linear-gradient(90deg, #312e81);
+}
+.pf-brand {
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+.pf-card {
+    border: 0;
+    border-radius: var(--pf-radius);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .08);
+    transition: transform .15s ease;
+}
+
+.pf-card:hover {
+    transform:translateY(-3px);
+}
+
+pf-stat-number {
+    font-size: 2rem; 
+    font-weight: 700;
+    color: var(--pf-primary);
+}
+
+[data-bs-theme = "dark"] .pf-card {
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .6);
+}
+[data-bs-theme="dark"] .pf-stat-number {
+    color: #a5b4fc;
+}
+
+.pf-footer {
+    border-top: 1px solid var(--bs-border-color);
+}
+
