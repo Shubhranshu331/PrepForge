@@ -1,0 +1,64 @@
+﻿@model QuestionFormViewModel
+@{
+    var isEdit = Model.Id != 0;
+    var action = isEdit ? "Edit" : "Create";
+    ViewData["Title"] = isEdit ? "Edit question" : "New question";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="@action" method="post" class="card pf-card p-4" style="max-width:760px">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Text" class="form-label"></label>
+        <textarea asp-for="Text" class="form-control" rows="2"></textarea>
+        <span asp-validation-for="Text" class="text-danger"></span>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="TopicId" class="form-label"></label>
+            <select asp-for="TopicId" asp-items="Model.Topics" class="form-select">
+                <option value="">-- choose a topic --</option>
+            </select>
+            <span asp-validation-for="TopicId" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="Difficulty" class="form-label"></label>
+            <select asp-for="Difficulty" asp-items="Html.GetEnumSelectList<Difficulty>()" class="form-select"></select>
+        </div>
+    </div>
+
+    <label class="form-label">Options (tick the correct one)</label>
+    @for (int i = 0; i< Model.Options.Count; i++)
+    {
+        <div class="input-group mb-1">
+            <div class="input-group-text">
+                <input type="radio" asp-for="CorrectIndex" value="@i" class="form-check-input mt-0" />
+            </div>
+            <input asp-for="Options[i].Text" class="form-control" placeholder="Option @(i + 1)"/>
+        </div>
+        <input type="hidden" asp-for="Options[i].Id"/>
+        <div><span asp-validation-for="Options[i].Text" class="text-danger"></span></div>
+
+    }
+    <div class="mb-3"><span asp-validation-for="CorrectIndex" class="text-danger"></span></div>
+
+    <div class="mb-3">
+        <label asp-for="Answer" class="form-label"></label>
+        <textarea asp-for="Answer" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Answer" class="text-danger"></span>
+    </div>
+
+    <div>
+        <button class="btn btn-primary">Saves</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

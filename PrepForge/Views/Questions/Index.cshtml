@@ -1,59 +1,49 @@
-@model IEnumerable<PrepForge.Models.Question>
-
+﻿@model List<QuestionRowViewModel>
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Questions";
 }
 
-<h1>Index</h1>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Questions</h2>
+    <a asp-action="Create" class="btn btn-primary">+ New question</a>
+</div>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Text)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Answer)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Difficulty)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.TopicId)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Topic)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(model => item.Text)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Answer)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Difficulty)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.TopicId)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Topic)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+<div class="card pf-card">
+    <table class="table table-hover align-middle mb-0">
+        <thead>
+            <tr>
+                <th>Question</th>
+                <th>Topic</th>
+                <th>Level</th>
+                <th class="text-center">Options</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var q in Model)
+            {
+                // pick the badge colour from the difficulty
+                var badge = q.Difficulty switch
+                {
+                    Difficulty.Easy => "text-bg-success",
+                    Difficulty.Medium => "text-bg-warning",
+                    _ => "text-bg-danger"
+                };
+                <tr>
+                    <td class="fw-semibold">@q.Text</td>
+                    <td>@q.TopicName</td>
+                    <td><span class="badge @badge">@q.Difficulty</span></td>
+                    <td class="text-center">@q.OptionCount</td>
+                    <td class="text-end">
+                        <a asp-action="Details" asp-route-id="@q.Id" class="btn btn-sm btn-outline-secondary">View</a>
+                        <a asp-action="Edit" asp-route-id="@q.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <form asp-action="Delete" asp-route-id="@q.Id" method="post" class="d-inline"
+                              onsubmit="return confirm('Delete this question?')">
+                            <button class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

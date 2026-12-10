@@ -1,52 +1,31 @@
-@model PrepForge.Models.Question
-
+﻿@model QuestionDetailsViewModel
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Questions";
 }
 
-<h1>Details</h1>
+<div class="card pf-card p-4" style="max-width: 760px">
+    <div class="mb-2">
+        <span class="badge text-bg-secondary">@Model.TopicName</span>
+        <span class="badge text-bg-info">@Model.Difficulty</span>
+    </div>
+    <h4>@Model.Text</h4>
 
-<div>
-    <h4>Question</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Text)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Text)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Answer)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Answer)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Difficulty)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Difficulty)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TopicId)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.TopicId)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Topic)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Topic)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+    <ul class="card pf-card p-4" style="max-width: 760px">
+        @foreach (var o in Model.Options)
+        {
+            var css = o.IsCorrect ? "list-group-item-success fw-semibold" : "";
+            <li class="list-group-item @css">@(o.IsCorrect ? "✔ ": "")@o.Text</li>
+        }
+    </ul>
+
+    @if (!Model.Options.Any())
+    {
+        <p class="text-muted">No options yet. Click Edit to add them.</p>
+    }
+    <p class="text-muted mb-3"><strong>Explanation:</strong> @Model.Answer</p>
+
+    <div>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+    </div>
 </div>

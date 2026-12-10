@@ -16,6 +16,115 @@ namespace PrepForge.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "9.0.23");
 
+            modelBuilder.Entity("PrepForge.Models.AnswerOption", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsCorrect")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("QuestionId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("QuestionId");
+
+                    b.ToTable("AnswerOptions");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            IsCorrect = true,
+                            QuestionId = 1,
+                            Text = "int is 32-bit, long is 64-bit"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            IsCorrect = false,
+                            QuestionId = 1,
+                            Text = "int is 64-bit, long is 32-bit"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            IsCorrect = false,
+                            QuestionId = 1,
+                            Text = "They are identical"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            IsCorrect = false,
+                            QuestionId = 1,
+                            Text = "int stores decimals"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            IsCorrect = true,
+                            QuestionId = 2,
+                            Text = "One interface, many behaviours"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            IsCorrect = false,
+                            QuestionId = 2,
+                            Text = "Hiding private fields"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            IsCorrect = false,
+                            QuestionId = 2,
+                            Text = "Copying one object to another"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            IsCorrect = false,
+                            QuestionId = 2,
+                            Text = "Making a class sealed"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            IsCorrect = true,
+                            QuestionId = 3,
+                            Text = "LEFT JOIN keeps all rows from the left table"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            IsCorrect = false,
+                            QuestionId = 3,
+                            Text = "INNER JOIN keeps all rows from the left table"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            IsCorrect = false,
+                            QuestionId = 3,
+                            Text = "LEFT JOIN drops unmatched left rows"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            IsCorrect = false,
+                            QuestionId = 3,
+                            Text = "Both always return the same rows"
+                        });
+                });
+
             modelBuilder.Entity("PrepForge.Models.Question", b =>
                 {
                     b.Property<int>("Id")
@@ -62,7 +171,7 @@ namespace PrepForge.Migrations
                         new
                         {
                             Id = 3,
-                            Answer = "INNER keeps only matching rows. LEFT keeps all left rows,with NULL where there is no match.",
+                            Answer = "INNER keeps only matching rows. LEFT keeps all left rows, with NULL where there is no match.",
                             Difficulty = 2,
                             Text = "INNER JOIN vs LEFT JOIN?",
                             TopicId = 3
@@ -107,6 +216,17 @@ namespace PrepForge.Migrations
                         });
                 });
 
+            modelBuilder.Entity("PrepForge.Models.AnswerOption", b =>
+                {
+                    b.HasOne("PrepForge.Models.Question", "Question")
+                        .WithMany("Options")
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Question");
+                });
+
             modelBuilder.Entity("PrepForge.Models.Question", b =>
                 {
                     b.HasOne("PrepForge.Models.Topic", "Topic")
@@ -116,6 +236,11 @@ namespace PrepForge.Migrations
                         .IsRequired();
 
                     b.Navigation("Topic");
+                });
+
+            modelBuilder.Entity("PrepForge.Models.Question", b =>
+                {
+                    b.Navigation("Options");
                 });
 
             modelBuilder.Entity("PrepForge.Models.Topic", b =>
