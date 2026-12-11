@@ -1,0 +1,34 @@
+﻿@using Microsoft.AspNetCore.Routing
+@model PagerViewModel 
+
+@{
+    string PageUrl(int p)
+    {
+        var values = new RouteValueDictionary();
+        foreach (var kv in Model.Query) values[kv.Key] = kv.Value;
+        values["page"] = p;
+        return Url.Action("Index", values) ?? "#";
+    }
+}
+
+@if (Model.TotalPages > 1)
+{
+    <nav>
+        <ul class="pagination justify-content-center mt-3">
+            <li class="page-item @(Model.Page == 1 ? "disabled" : "")">
+                <a class="page-link" href="@PageUrl(Model.Page - 1)">Previous</a>
+            </li>
+
+            @for (int p = 1; p <= Model.TotalPages; p++)
+            {
+                <li class="page-item @(p == Model.Page ? "active" : "")">
+                    <a class="page-link" href="@PageUrl(p)">@p</a>
+                </li>
+            }
+
+            <li class="page-item @(Model.Page == Model.TotalPages ? "disabled" : "")">
+                <a class="page-link" href="@PageUrl(Model.Page + 1)">Next</a>
+            </li>
+        </ul>
+    </nav>
+}

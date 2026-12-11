@@ -9,14 +9,48 @@ namespace PrepForge.Controllers;
 public class QuestionsController : Controller
 {
     private readonly AppDbContext _db;
+    private const int PageSize = 2;
     public QuestionsController(AppDbContext db) => _db = db;
 
+    //// ---------- LIST.  URL: /Questions ----------
+    //public async Task<IActionResult> Index()
+    //{
+    //    var rows = await _db.Questions
+    //        .AsNoTracking()
+    //        .OrderBy(q => q.Id)
+    //        .Select(q => new QuestionRowViewModel
+    //        {
+    //            Id = q.Id,
+    //            Text = q.Text,
+    //            TopicName = q.Topic!.Name,
+    //            Difficulty = q.Difficulty,
+    //            OptionCount = q.Options.Count
+    //        })
+    //        .ToListAsync();
+    //    return View(rows);
+    //}
+
     // ---------- LIST.  URL: /Questions ----------
-    public async Task<IActionResult> Index()
+
+    public async Task<IActionResult> Index(string? search, int? topicId, Difficulty? difficulty, int page = 1)
     {
-        var rows = await _db.Questions
-            .AsNoTracking()
+        var query = _db.Questions.AsNoTracking().AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(search))
+            query = query.Where(q => q.Text.Contains(search));
+        if (topicId != null)
+            query = query.Where(q => q.TopicId == topicId.Value);
+        if (difficulty != null)
+            query = query.Where(q => q.Difficulty == difficulty.Value);
+
+        var total = await query.CountAsync();
+        var totalPages = Math.Max(1, (int)Math.Ceiling(total / (double)PageSize));
+        page = Math.Clamp(page, 1, totalPages);
+
+        var items = await query
             .OrderBy(q => q.Id)
+            .Skip((page - 1) * PageSize)
+            .Take(PageSize)
             .Select(q => new QuestionRowViewModel
             {
                 Id = q.Id,
@@ -26,7 +60,18 @@ public class QuestionsController : Controller
                 OptionCount = q.Options.Count
             })
             .ToListAsync();
-        return View(rows);
+
+        return View(new QuestionListViewModel
+        {
+            Items = items,
+            Search = search,
+            TopicId = topicId,
+            Difficulty = difficulty,
+            Page = page,
+            TotalPages = totalPages,
+            TotalItems = total,
+            Topics = await TopicItems()
+        });
     }
 
     // ---------- DETAILS.  URL: /Questions/Details/1 ----------

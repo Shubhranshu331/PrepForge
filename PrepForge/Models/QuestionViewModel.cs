@@ -84,4 +84,26 @@ namespace PrepForge.Models
         public Difficulty Difficulty { get; set; }
         public List<OptionDetailViewModel> Options { get; set; } = new();
     }
+
+    public class QuestionListViewModel
+    {
+        public List<QuestionRowViewModel> Items { get; set; } = new();
+
+        public string? Search { get; set; }
+        public int? TopicId { get; set; }
+        public Difficulty? Difficulty { get; set; }
+
+        public int Page { get; set; }
+        public int TotalPages { get; set; }
+        public int TotalItems { get; set; }
+
+        public List<SelectListItem> Topics { get; set; } = new();
+    }
+
+    public class PagerViewModel
+    {
+        public int Page { get; set; }
+        public int TotalPages { get; set; }
+        public Dictionary<string, string> Query { get; set; } = new();
+    }
 }
